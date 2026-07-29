@@ -1,10 +1,15 @@
 <script setup lang="ts">
-const LOGO = 'https://res.cloudinary.com/dpuody0df/image/upload/v1775587085/bakano/logos/bakano-light.png';
+const LOGO =
+  'https://res.cloudinary.com/dpuody0df/image/upload/v1775587085/bakano/logos/bakano-light.png'
 </script>
 
 <template>
   <header class="booked-header">
-    <img src="@/assets/logos/logo.png" class="booked-header__logo-img" alt="DISFAMOSA Logo" />
+    <img
+      src="https://res.cloudinary.com/ztkfkpit/image/upload/v1785343817/logo_lzyrki.png"
+      class="booked-header__logo-img"
+      alt="DISFAMOSA Logo"
+    />
   </header>
 </template>
 
@@ -23,9 +28,9 @@ const LOGO = 'https://res.cloudinary.com/dpuody0df/image/upload/v1775587085/baka
   z-index: 100;
 
   &__logo-img {
-  height: 35px;
-  width: auto;
-  object-fit: contain;
+    height: 35px;
+    width: auto;
+    object-fit: contain;
     font-family: 'Outfit', sans-serif;
     font-weight: 800;
     font-size: 1.25rem;

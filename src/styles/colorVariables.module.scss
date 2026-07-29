@@ -1,64 +1,64 @@
 // DISFAMOSA / Students2Madrid Colors
-$DIS-DARK-BLUE:   #2a3143; // Dark blue S2M (Trust, Academic)
-$DIS-GOLD:        #ffcc00; // Gold S2M (Premium Accent, Spain vibe)
-$DIS-WHITE:       #ffffff; // Clarity
-$DIS-GRAY-LIGHT:  #f5f5f5; // Light Concrete
-$DIS-GRAY-DARK:   #1c212d; // Darker Blue S2M
-$DIS-ACCENT:      #d90429; // Spanish Red (Secondary Accent / CTA)
+$DIS-DARK-BLUE: #2a3143; // Dark blue S2M (Trust, Academic)
+$DIS-GOLD: #ffcc00; // Gold S2M (Premium Accent, Spain vibe)
+$DIS-WHITE: #ffffff; // Clarity
+$DIS-GRAY-LIGHT: #f5f5f5; // Light Concrete
+$DIS-GRAY-DARK: #1c212d; // Darker Blue S2M
+$DIS-ACCENT: #d90429; // Spanish Red (Secondary Accent / CTA)
 
 // Mapeo a las variables del sistema (manteniendo los nombres para no romper UI legacy de ser necesario)
-$QS-NAVY:    $DIS-DARK-BLUE;  // Brand Principal (Azul oscuro)
-$QS-BLUE:    $DIS-GRAY-DARK;  // Secundario (Azul oscuro)
-$QS-GOLD:    $DIS-GOLD;       // Acento (Dorado/Amarillo)
-$QS-RED:     $DIS-ACCENT;     // CTAs y urgencia (Rojo)
-$QS-DARK:    $DIS-WHITE;      // Texto claro (modo oscuro)
-$QS-LIGHT:   $DIS-DARK-BLUE;  // Fondo oscuro base
-$QS-SURFACE: #1f2533;         // Superficies/cards oscuras
+$QS-NAVY: $DIS-DARK-BLUE; // Brand Principal (Azul oscuro)
+$QS-BLUE: $DIS-GRAY-DARK; // Secundario (Azul oscuro)
+$QS-GOLD: $DIS-GOLD; // Acento (Dorado/Amarillo)
+$QS-RED: $DIS-ACCENT; // CTAs y urgencia (Rojo)
+$QS-DARK: $DIS-WHITE; // Texto claro (modo oscuro)
+$QS-LIGHT: $DIS-DARK-BLUE; // Fondo oscuro base
+$QS-SURFACE: #1f2533; // Superficies/cards oscuras
 
 // Urgency / Inmediatez
-$QS-URGENT:        #d90429; // Spanish Red
-$QS-URGENT-DARK:   #a8001d; // Deep Red
-$QS-URGENT-LIGHT:  #ff4d6d; // Light Red
-$QS-URGENT-BG:     rgba(#d90429, 0.12);
+$QS-URGENT: #d90429; // Spanish Red
+$QS-URGENT-DARK: #a8001d; // Deep Red
+$QS-URGENT-LIGHT: #ff4d6d; // Light Red
+$QS-URGENT-BG: rgba(#d90429, 0.12);
 
 // Aliases legacy Aluvicopp (mantienen compatibilidad)
-$ALU-NAVY:    $QS-NAVY;
-$ALU-BLUE:    $QS-BLUE;
-$ALU-SILVER:  #8E9CB2;
-$ALU-RED:     $QS-RED;
-$ALU-DARK:    $QS-DARK;
-$ALU-LIGHT:   $QS-LIGHT;
+$ALU-NAVY: $QS-NAVY;
+$ALU-BLUE: $QS-BLUE;
+$ALU-SILVER: #8e9cb2;
+$ALU-RED: $QS-RED;
+$ALU-DARK: $QS-DARK;
+$ALU-LIGHT: $QS-LIGHT;
 $ALU-SURFACE: $QS-SURFACE;
-$ALU-URGENT:        $QS-URGENT;
-$ALU-URGENT-DARK:   $QS-URGENT-DARK;
-$ALU-URGENT-LIGHT:  $QS-URGENT-LIGHT;
-$ALU-URGENT-BG:     $QS-URGENT-BG;
+$ALU-URGENT: $QS-URGENT;
+$ALU-URGENT-DARK: $QS-URGENT-DARK;
+$ALU-URGENT-LIGHT: $QS-URGENT-LIGHT;
+$ALU-URGENT-BG: $QS-URGENT-BG;
 
 // Aliases legacy Bakano (mantienen compatibilidad — no usar para código nuevo)
-$BAKANO-PINK:   $QS-NAVY;
-$BAKANO-DARK:   $QS-DARK;
-$BAKANO-LIGHT:  $QS-LIGHT;
+$BAKANO-PINK: $QS-NAVY;
+$BAKANO-DARK: $QS-DARK;
+$BAKANO-LIGHT: $QS-LIGHT;
 $BAKANO-PURPLE: $QS-BLUE;
-$BAKANO-GREEN:  #8E9CB2;
+$BAKANO-GREEN: #8e9cb2;
 $BAKANO-PRIMARY: $QS-NAVY;
 
 // Aliases legacy Ale Barreto (mantienen compatibilidad)
-$AB-WOOD:     #8E9CB2;
-$AB-EARTH:    $QS-BLUE;
-$AB-FOREST:   $QS-NAVY;
-$AB-SAGE:     #8E9CB2;
-$AB-CREAM:    $QS-LIGHT;
-$AB-WHITE:    #ffffff;
-$AB-URGENT:        $QS-URGENT;
-$AB-URGENT-DARK:   $QS-URGENT-DARK;
-$AB-URGENT-LIGHT:  $QS-URGENT-LIGHT;
-$AB-URGENT-BG:     $QS-URGENT-BG;
+$AB-WOOD: #8e9cb2;
+$AB-EARTH: $QS-BLUE;
+$AB-FOREST: $QS-NAVY;
+$AB-SAGE: #8e9cb2;
+$AB-CREAM: $QS-LIGHT;
+$AB-WHITE: #ffffff;
+$AB-URGENT: $QS-URGENT;
+$AB-URGENT-DARK: $QS-URGENT-DARK;
+$AB-URGENT-LIGHT: $QS-URGENT-LIGHT;
+$AB-URGENT-BG: $QS-URGENT-BG;
 
 // OS Aliases (para mantener compatibilidad con código existente)
-$OS-RED:   $QS-RED;
-$OS-NAVY:  $QS-NAVY;
-$OS-BLUE:  $QS-BLUE;
-$OS-DARK:  $QS-DARK;
+$OS-RED: $QS-RED;
+$OS-NAVY: $QS-NAVY;
+$OS-BLUE: $QS-BLUE;
+$OS-DARK: $QS-DARK;
 
 // Colores base
 $white: #ffffff;

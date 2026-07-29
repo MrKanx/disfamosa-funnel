@@ -9,7 +9,9 @@ body {
   box-sizing: border-box; // Reset inicial
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: inherit; // Herencia controlada
 }
 
@@ -18,7 +20,7 @@ body {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #000000; 
+  background: #000000;
 }
 ::-webkit-scrollbar-thumb {
   background: #2a3143; /* Dark blue S2M */
@@ -26,4 +28,17 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #ffcc00; /* Gold S2M */
+}
+
+/* Logo styling with white border outline for dark backgrounds */
+.vv-topbar__logo-img,
+.funnel__logo-img,
+.booking__logo-img,
+.booked__logo-img,
+.nospace__logo-img,
+.booked-header__logo-img {
+  filter: drop-shadow(1px 0 0 #ffffff) drop-shadow(-1px 0 0 #ffffff) drop-shadow(0 1px 0 #ffffff)
+    drop-shadow(0 -1px 0 #ffffff) drop-shadow(1px 1px 0 #ffffff) drop-shadow(-1px -1px 0 #ffffff)
+    drop-shadow(1px -1px 0 #ffffff) drop-shadow(-1px 1px 0 #ffffff)
+    drop-shadow(0 0 3px rgba(255, 255, 255, 0.7));
 }

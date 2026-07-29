@@ -16,7 +16,7 @@ const closeModal = () => {
 
 onMounted(() => {
   sessionStorage.setItem('alu_page_entry', String(Date.now()))
-  
+
   // Clean up any other bg
   document.body.style.backgroundColor = '#000000'
 })
@@ -25,22 +25,28 @@ onMounted(() => {
 <template>
   <main class="funnel">
     <div class="funnel__container">
-      
       <!-- HEADER -->
       <header class="funnel__header">
         <div class="funnel__logo-wrap">
-          <span class="funnel__logo-text">DISFA<span class="funnel__logo-accent">MOSA</span></span>
+          <img
+            src="https://res.cloudinary.com/ztkfkpit/image/upload/v1785343817/logo_lzyrki.png"
+            alt="DISFAMOSA"
+            class="funnel__logo-img"
+          />
         </div>
       </header>
 
       <!-- HERO -->
       <section class="funnel__hero">
         <h1 class="funnel__headline">
-          ¿Cansado de la improvisación en tu obra? Descubre por qué el verdadero lujo está en la <span class="funnel__headline-accent">precisión milimétrica</span>
+          ¿Cansado de la improvisación en tu obra? Descubre por qué el verdadero lujo está en la
+          <span class="funnel__headline-accent">precisión milimétrica</span>
         </h1>
-        
+
         <p class="funnel__hero-sub">
-          Si estás construyendo o remodelando la casa de tus sueños, o si eres un arquitecto cansado de que los proveedores arruinen tus proyectos, descubre cómo desterrar la improvisación para siempre.
+          Si estás construyendo o remodelando la casa de tus sueños, o si eres un arquitecto cansado
+          de que los proveedores arruinen tus proyectos, descubre cómo desterrar la improvisación
+          para siempre.
         </p>
 
         <div class="funnel__content-grid">
@@ -53,7 +59,11 @@ onMounted(() => {
                 </button>
                 <span class="funnel__vsl-msg">Haz clic para descubrir nuestro método</span>
               </div>
-              <img src="https://fast.wistia.com/embed/medias/3lvjwmipu8/swatch" class="funnel__vsl-thumb" alt="Video de entrenamiento" />
+              <img
+                src="https://fast.wistia.com/embed/medias/w9zd3erj5r/swatch"
+                class="funnel__vsl-thumb"
+                alt="Video de entrenamiento"
+              />
             </div>
 
             <button class="funnel__cta" @click="openModal">
@@ -64,20 +74,35 @@ onMounted(() => {
               <i class="fa-solid fa-lock"></i> 100% gratuito · Sin compromiso · Cupos limitados
             </p>
           </div>
-          
+
           <div class="funnel__bullets-column">
             <div class="funnel__bullets-box">
               <p class="funnel__bullets-title">Arquitectura Modular de Alta Fidelidad:</p>
               <ul class="funnel__bullets">
-                <li><i class="fa-solid fa-circle-check"></i> <strong>Auditoría Técnica Espacial:</strong> Levantamiento milimétrico cruzado con planos eléctricos y sanitarios para optimizar hasta un 30% el espacio.</li>
-                <li><i class="fa-solid fa-circle-check"></i> <strong>Ingeniería de Materiales:</strong> Selección técnica para cada zona, cantos sellados a máquina y herrajes de alta durabilidad.</li>
-                <li><i class="fa-solid fa-circle-check"></i> <strong>Ejecución Confiable:</strong> Coordinación directa con directores de obra para encajar a la perfección con pintura, pisos y acabados.</li>
-                <li><i class="fa-solid fa-circle-check"></i> <strong>Cero Improvisación:</strong> Lo que se dibuja en el plano es exactamente lo que se instala, sin excusas ni retrasos.</li>
+                <li>
+                  <i class="fa-solid fa-circle-check"></i>
+                  <strong>Auditoría Técnica Espacial:</strong> Levantamiento milimétrico cruzado con
+                  planos eléctricos y sanitarios para optimizar hasta un 30% el espacio.
+                </li>
+                <li>
+                  <i class="fa-solid fa-circle-check"></i>
+                  <strong>Ingeniería de Materiales:</strong> Selección técnica para cada zona,
+                  cantos sellados a máquina y herrajes de alta durabilidad.
+                </li>
+                <li>
+                  <i class="fa-solid fa-circle-check"></i>
+                  <strong>Ejecución Confiable:</strong> Coordinación directa con directores de obra
+                  para encajar a la perfección con pintura, pisos y acabados.
+                </li>
+                <li>
+                  <i class="fa-solid fa-circle-check"></i> <strong>Cero Improvisación:</strong> Lo
+                  que se dibuja en el plano es exactamente lo que se instala, sin excusas ni
+                  retrasos.
+                </li>
               </ul>
             </div>
           </div>
         </div>
-
       </section>
 
       <!-- STATS SECTION -->
@@ -87,17 +112,23 @@ onMounted(() => {
           <div class="funnel__stats-card">
             <div class="funnel__stats-icon"><i class="fa-solid fa-calendar-check"></i></div>
             <h3 class="funnel__stats-number">30</h3>
-            <p class="funnel__stats-text">años de trayectoria familiar en el mercado de mobiliario modular</p>
+            <p class="funnel__stats-text">
+              años de trayectoria familiar en el mercado de mobiliario modular
+            </p>
           </div>
           <div class="funnel__stats-card">
             <div class="funnel__stats-icon"><i class="fa-solid fa-ruler-combined"></i></div>
             <h3 class="funnel__stats-number">100%</h3>
-            <p class="funnel__stats-text">de precisión garantizada entre el plano técnico y la instalación real</p>
+            <p class="funnel__stats-text">
+              de precisión garantizada entre el plano técnico y la instalación real
+            </p>
           </div>
           <div class="funnel__stats-card">
             <div class="funnel__stats-icon"><i class="fa-solid fa-shield-halved"></i></div>
             <h3 class="funnel__stats-number">0</h3>
-            <p class="funnel__stats-text">excusas: reducimos a cero los errores de montaje entregando en plazos exactos</p>
+            <p class="funnel__stats-text">
+              excusas: reducimos a cero los errores de montaje entregando en plazos exactos
+            </p>
           </div>
         </div>
       </section>
@@ -115,7 +146,11 @@ onMounted(() => {
             <h2 id="authority-heading" class="funnel__authority-name">Manuel Mantilla Plaza</h2>
             <p class="funnel__authority-role">Especialista en Arquitectura Modular — DISFAMOSA</p>
             <p class="funnel__authority-bio">
-              "Mi familia y yo llevamos 30 años de trayectoria. El verdadero problema que sufren propietarios y arquitectos no es la falta de materiales; es la alarmante falta de responsabilidad. Decidimos estructurar nuestra experiencia en una metodología estricta: Arquitectura Modular. Un modelo diseñado para blindar tu inversión y garantizar que lo que se dibuja sea lo que se instala."
+              "Mi familia y yo llevamos 30 años de trayectoria. El verdadero problema que sufren
+              propietarios y arquitectos no es la falta de materiales; es la alarmante falta de
+              responsabilidad. Decidimos estructurar nuestra experiencia en una metodología
+              estricta: Arquitectura Modular. Un modelo diseñado para blindar tu inversión y
+              garantizar que lo que se dibuja sea lo que se instala."
             </p>
           </div>
         </div>
@@ -124,14 +159,19 @@ onMounted(() => {
       <!-- FINAL CTA -->
       <section class="funnel__final-cta">
         <div class="funnel__logo-wrap funnel__logo-wrap--large">
-          <span class="funnel__logo-text">DISFA<span class="funnel__logo-accent">MOSA</span>.</span>
+          <img
+            src="https://res.cloudinary.com/ztkfkpit/image/upload/v1785343817/logo_lzyrki.png"
+            alt="DISFAMOSA"
+            class="funnel__logo-img funnel__logo-img--large"
+          />
         </div>
         <h2 class="funnel__final-title">
-          ¿Listo para desterrar la<br>
+          ¿Listo para desterrar la<br />
           <span class="funnel__final-accent">improvisación de tu obra?</span>
         </h2>
         <p class="funnel__final-sub">
-          Accede al video y descubre cómo protegemos tu inversión con ejecución limpia, milimétrica y perfecta.<br><br>
+          Accede al video y descubre cómo protegemos tu inversión con ejecución limpia, milimétrica
+          y perfecta.<br /><br />
         </p>
         <button class="funnel__cta funnel__cta--pulse" @click="openModal">
           <i class="fa-solid fa-video"></i>
@@ -141,24 +181,24 @@ onMounted(() => {
           <i class="fa-solid fa-lock"></i> 100% gratuito · Sin compromiso
         </p>
       </section>
-
     </div>
 
     <!-- Registration Modal -->
-    <RegistrationModal 
-      :open="isModalOpen" 
-      @close="closeModal" 
-    />
+    <RegistrationModal :open="isModalOpen" @close="closeModal" />
 
     <footer class="funnel__footer">
       <nav class="funnel__footer-links" aria-label="Legal">
         <RouterLink to="/politicas-privacidad">Política de Privacidad</RouterLink>
         <RouterLink to="/aviso-legal">Aviso Legal</RouterLink>
       </nav>
-      <p class="funnel__footer-copy">© {{ new Date().getFullYear() }} DISFAMOSA. Todos los derechos reservados.</p>
-      <p class="funnel__footer-dev">Hecho por <a href="https://github.com/MrKanx" target="_blank" rel="noopener noreferrer">Kankox</a></p>
+      <p class="funnel__footer-copy">
+        © {{ new Date().getFullYear() }} DISFAMOSA. Todos los derechos reservados.
+      </p>
+      <p class="funnel__footer-dev">
+        Hecho por
+        <a href="https://github.com/MrKanx" target="_blank" rel="noopener noreferrer">Kankox</a>
+      </p>
     </footer>
-
   </main>
 </template>
 
@@ -189,16 +229,14 @@ onMounted(() => {
   padding: 2rem 0 1rem;
 }
 
-.funnel__logo-text {
-  font-family: fonts.$font-principal;
-  font-size: 1.8rem;
-  font-weight: 900;
-  color: #ffffff;
-  letter-spacing: -0.5px;
-}
+.funnel__logo-img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
 
-.funnel__logo-accent {
-  color: colors.$DIS-GOLD;
+  &--large {
+    height: 72px;
+  }
 }
 
 .funnel__hero {
@@ -254,9 +292,11 @@ onMounted(() => {
   border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-  border: 1px solid rgba(255,255,255,0.1);
-  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 
   &:hover {
     transform: translateY(-4px);
@@ -291,7 +331,7 @@ onMounted(() => {
   width: 70px;
   height: 70px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(4px);
   border: 2px solid colors.$DIS-GOLD;
   color: colors.$DIS-GOLD;
@@ -311,7 +351,7 @@ onMounted(() => {
   color: #fff;
   letter-spacing: 1px;
   text-transform: uppercase;
-  background: rgba(0,0,0,0.6);
+  background: rgba(0, 0, 0, 0.6);
   padding: 4px 12px;
   border-radius: 20px;
 }
@@ -334,17 +374,20 @@ onMounted(() => {
   justify-content: center;
   gap: 12px;
   box-shadow: 0 10px 20px rgba(colors.$DIS-GOLD, 0.2);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
 
   &:hover {
     transform: translateY(-2px);
     box-shadow: 0 15px 30px rgba(colors.$DIS-GOLD, 0.4);
-    background-color: #FFD25B;
+    background-color: #ffd25b;
   }
 }
 
 .funnel__cta--pulse {
-  background: linear-gradient(90deg, #D49A1E 0%, #FFD25B 100%);
+  background: linear-gradient(90deg, #d49a1e 0%, #ffd25b 100%);
   margin-top: 2.5rem;
   max-width: 450px;
   margin-left: auto;
@@ -355,14 +398,23 @@ onMounted(() => {
   &:hover {
     animation: none;
     box-shadow: 0 0 35px rgba(colors.$DIS-GOLD, 0.6);
-    background: linear-gradient(90deg, #FFD25B 0%, #FFE082 100%);
+    background: linear-gradient(90deg, #ffd25b 0%, #ffe082 100%);
   }
 }
 
 @keyframes pulse {
-  0% { transform: scale(1); box-shadow: 0 0 15px rgba(colors.$DIS-GOLD, 0.3); }
-  50% { transform: scale(1.02); box-shadow: 0 0 35px rgba(colors.$DIS-GOLD, 0.5); }
-  100% { transform: scale(1); box-shadow: 0 0 15px rgba(colors.$DIS-GOLD, 0.3); }
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 15px rgba(colors.$DIS-GOLD, 0.3);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 35px rgba(colors.$DIS-GOLD, 0.5);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 15px rgba(colors.$DIS-GOLD, 0.3);
+  }
 }
 
 .funnel__guarantee {
@@ -374,15 +426,15 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  
+
   i {
     color: colors.$DIS-GOLD;
   }
 }
 
 .funnel__bullets-box {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   padding: 2rem;
   height: 100%;
@@ -501,7 +553,7 @@ onMounted(() => {
 .funnel__authority {
   margin-top: 5rem;
   padding: 2.5rem;
-  background: #0A0A0A;
+  background: #0a0a0a;
   border: 1px solid #222222;
   border-radius: 20px;
 }
@@ -552,7 +604,7 @@ onMounted(() => {
 
 .funnel__authority-role {
   font-size: 0.9rem;
-  color: #CCCCCC;
+  color: #cccccc;
   margin: 0 0 1rem;
 }
 
@@ -578,11 +630,6 @@ onMounted(() => {
 
 .funnel__logo-wrap--large {
   margin-bottom: 1.5rem;
-
-  .funnel__logo-text {
-    font-size: 3.5rem;
-    letter-spacing: -1.5px;
-  }
 }
 
 .funnel__final-title {
@@ -643,12 +690,12 @@ onMounted(() => {
   font-size: 0.75rem;
   color: #4a5568;
   margin: 0;
-  
+
   a {
     color: #718096;
     text-decoration: none;
     font-weight: bold;
-    
+
     &:hover {
       color: colors.$DIS-GOLD;
     }

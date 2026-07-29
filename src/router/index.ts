@@ -7,6 +7,7 @@ import BookingView from '../views/BookingView.vue'
 import BookedView from '../views/BookedView.vue'
 import NoSpaceView from '../views/NoSpaceView.vue'
 
+import { captureFbParams } from '@/utils/fbclid'
 import 'vue-router'
 
 declare module 'vue-router' {
@@ -47,7 +48,8 @@ const router = createRouter({
       component: VideoView,
       meta: {
         title: 'Mira el video | DISFAMOSA — Paso 1 de 2',
-        description: 'Descubre cómo una infraestructura modular de alto valor aumenta tu calidad de vida.',
+        description:
+          'Descubre cómo una infraestructura modular de alto valor aumenta tu calidad de vida.',
         canonical: 'https://disfamosa.com/ver-video',
         ogTitle: 'Mira el video | DISFAMOSA',
         ogDescription: 'Ve el video y agenda tu diagnóstico de espacios gratuito.',
@@ -60,7 +62,8 @@ const router = createRouter({
       component: BookingView,
       meta: {
         title: 'Agenda tu Diagnóstico | DISFAMOSA — Paso 2 de 2',
-        description: 'Selecciona el día y hora para tu Diagnóstico de Planificación de Espacios gratuito.',
+        description:
+          'Selecciona el día y hora para tu Diagnóstico de Planificación de Espacios gratuito.',
         canonical: 'https://disfamosa.com/agendar',
         ogTitle: 'Agenda tu Diagnóstico | DISFAMOSA',
         ogDescription: 'Elige tu horario y reserva tu Diagnóstico de Espacios.',
@@ -89,7 +92,8 @@ const router = createRouter({
         description: 'En este momento los cupos para diagnóstico de DISFAMOSA están completos.',
         canonical: 'https://disfamosa.com/sin-espacio',
         ogTitle: 'Sin Cupos Disponibles | DISFAMOSA',
-        ogDescription: 'Los cupos de diagnóstico están completos. Te avisaremos cuando haya disponibilidad.',
+        ogDescription:
+          'Los cupos de diagnóstico están completos. Te avisaremos cuando haya disponibilidad.',
         ogUrl: 'https://disfamosa.com/sin-espacio',
       } satisfies RouteMeta,
     },
@@ -99,7 +103,8 @@ const router = createRouter({
       component: PrivacyPolicyView,
       meta: {
         title: 'Política de Privacidad | DISFAMOSA',
-        description: 'Política de privacidad de DISFAMOSA. Información sobre el tratamiento de datos personales.',
+        description:
+          'Política de privacidad de DISFAMOSA. Información sobre el tratamiento de datos personales.',
         canonical: 'https://disfamosa.com/politicas-privacidad',
         ogTitle: 'Política de Privacidad | DISFAMOSA',
         ogDescription: 'Política de privacidad de DISFAMOSA.',
@@ -125,23 +130,36 @@ const router = createRouter({
 // ── SEO dinámico por ruta ──────────────────────────────────────────────────────
 const setMeta = (name: string, content: string) => {
   let el = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`)
-  if (!el) { el = document.createElement('meta'); el.name = name; document.head.appendChild(el) }
+  if (!el) {
+    el = document.createElement('meta')
+    el.name = name
+    document.head.appendChild(el)
+  }
   el.content = content
 }
 
 const setOgMeta = (property: string, content: string) => {
   let el = document.querySelector<HTMLMetaElement>(`meta[property="${property}"]`)
-  if (!el) { el = document.createElement('meta'); el.setAttribute('property', property); document.head.appendChild(el) }
+  if (!el) {
+    el = document.createElement('meta')
+    el.setAttribute('property', property)
+    document.head.appendChild(el)
+  }
   el.content = content
 }
 
 const setCanonical = (href: string) => {
   let el = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-  if (!el) { el = document.createElement('link'); el.rel = 'canonical'; document.head.appendChild(el) }
+  if (!el) {
+    el = document.createElement('link')
+    el.rel = 'canonical'
+    document.head.appendChild(el)
+  }
   el.href = href
 }
 
 router.afterEach((to) => {
+  captureFbParams()
   const meta = to.meta
   document.title = meta.title ?? 'DISFAMOSA'
   setMeta('description', meta.description ?? '')
@@ -155,7 +173,7 @@ router.afterEach((to) => {
 
 // ── Router Guards ──────────────────────────────────────────────────────────────
 const BOOKED_TTL_MS = 3 * 24 * 60 * 60 * 1000
-const DISQ_TTL_MS   = 48 * 60 * 60 * 1000
+const DISQ_TTL_MS = 48 * 60 * 60 * 1000
 
 const readTimestamp = (key: string): number | null => {
   const raw = localStorage.getItem(key)
@@ -176,11 +194,12 @@ const PUBLIC_ROUTES = ['privacy-policy', 'legal-notice']
 
 router.beforeEach((to, from, next) => {
   const routeName = to.name as string
-  if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') return next()
+  if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    return next()
   if (PUBLIC_ROUTES.includes(routeName)) return next()
 
   const bookedFresh = isFresh('os_booked_at', BOOKED_TTL_MS)
-  const disqFresh   = isFresh('os_disq_at',   DISQ_TTL_MS)
+  const disqFresh = isFresh('os_disq_at', DISQ_TTL_MS)
 
   if (routeName === 'booked') {
     if (!bookedFresh) return next({ name: 'funnel' })
