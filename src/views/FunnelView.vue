@@ -29,9 +29,13 @@ onMounted(() => {
       <header class="funnel__header">
         <div class="funnel__logo-wrap">
           <img
-            src="https://res.cloudinary.com/ztkfkpit/image/upload/v1785343817/logo_lzyrki.png"
+            src="https://res.cloudinary.com/ztkfkpit/image/upload/f_auto,q_auto,w_300/v1785343817/logo_lzyrki.png"
             alt="DISFAMOSA"
             class="funnel__logo-img"
+            width="200"
+            height="48"
+            fetchpriority="high"
+            decoding="async"
           />
         </div>
       </header>
@@ -63,6 +67,8 @@ onMounted(() => {
                 src="https://fast.wistia.com/embed/medias/w9zd3erj5r/swatch"
                 class="funnel__vsl-thumb"
                 alt="Video de entrenamiento"
+                width="640"
+                height="360"
                 loading="lazy"
                 decoding="async"
               />
@@ -162,9 +168,13 @@ onMounted(() => {
       <section class="funnel__final-cta">
         <div class="funnel__logo-wrap funnel__logo-wrap--large">
           <img
-            src="https://res.cloudinary.com/ztkfkpit/image/upload/v1785343817/logo_lzyrki.png"
+            src="https://res.cloudinary.com/ztkfkpit/image/upload/f_auto,q_auto,w_300/v1785343817/logo_lzyrki.png"
             alt="DISFAMOSA"
             class="funnel__logo-img funnel__logo-img--large"
+            width="300"
+            height="72"
+            loading="lazy"
+            decoding="async"
           />
         </div>
         <h2 class="funnel__final-title">

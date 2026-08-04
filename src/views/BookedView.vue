@@ -60,9 +60,12 @@ const nextSteps = [
   <div class="booked">
     <header class="booked__topbar">
       <img
-        src="https://res.cloudinary.com/ztkfkpit/image/upload/v1785343817/logo_lzyrki.png"
+        src="https://res.cloudinary.com/ztkfkpit/image/upload/f_auto,q_auto,w_300/v1785343817/logo_lzyrki.png"
         alt="DISFAMOSA"
         class="booked__logo-img"
+        width="200"
+        height="48"
+        decoding="async"
       />
     </header>
 
