@@ -32,7 +32,7 @@ onMounted(() => {
       <header class="funnel__header">
         <div class="funnel__logo-wrap">
           <img
-            src="https://res.cloudinary.com/ztkfkpit/image/upload/v1785343817/logo_lzyrki.png"
+            src="https://res.cloudinary.com/ztkfkpit/image/upload/f_auto,q_auto:best/v1785343817/logo_lzyrki.png"
             alt="DISFAMOSA"
             class="funnel__logo-img"
             width="200"
@@ -171,7 +171,7 @@ onMounted(() => {
       <section class="funnel__final-cta">
         <div class="funnel__logo-wrap funnel__logo-wrap--large">
           <img
-            src="https://res.cloudinary.com/ztkfkpit/image/upload/v1785343817/logo_lzyrki.png"
+            src="https://res.cloudinary.com/ztkfkpit/image/upload/f_auto,q_auto:best/v1785343817/logo_lzyrki.png"
             alt="DISFAMOSA"
             class="funnel__logo-img funnel__logo-img--large"
             width="300"

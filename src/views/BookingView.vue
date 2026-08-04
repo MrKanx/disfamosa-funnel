@@ -57,7 +57,7 @@ onUnmounted(() => window.removeEventListener('message', onMessage))
   <div class="booking">
     <header class="booking__topbar">
       <img
-        src="https://res.cloudinary.com/ztkfkpit/image/upload/v1785343817/logo_lzyrki.png"
+        src="https://res.cloudinary.com/ztkfkpit/image/upload/f_auto,q_auto:best/v1785343817/logo_lzyrki.png"
         alt="DISFAMOSA"
         class="booking__logo-img"
         width="200"

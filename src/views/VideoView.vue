@@ -132,7 +132,7 @@ onUnmounted(() => {
   <div class="vv-page">
     <header class="vv-topbar">
       <img
-        src="https://res.cloudinary.com/ztkfkpit/image/upload/v1785343817/logo_lzyrki.png"
+        src="https://res.cloudinary.com/ztkfkpit/image/upload/f_auto,q_auto:best/v1785343817/logo_lzyrki.png"
         alt="DISFAMOSA"
         class="vv-topbar__logo-img"
         width="200"
