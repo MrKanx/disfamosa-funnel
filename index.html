@@ -10,16 +10,24 @@
     <meta name="keywords" content="DISFAMOSA, arquitectura modular, madera de alta gama, adecuación interior, Ecuador, diseño a medida">
     <meta name="author" content="DISFAMOSA">
 
-    <!-- Meta Pixel Code -->
+    <!-- Meta Pixel Code (Defer Script Load for Fast FCP) -->
     <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
+    n.queue=[];
+    var loadPx = function(){
+      if(t)return;
+      t=b.createElement(e);t.async=!0;t.src=v;
+      s=b.getElementsByTagName(e)[0];if(s&&s.parentNode)s.parentNode.insertBefore(t,s);
+    };
+    if(b.readyState==='complete'||b.readyState==='interactive'){
+      setTimeout(loadPx, 1200);
+    }else{
+      b.addEventListener('DOMContentLoaded', function(){ setTimeout(loadPx, 1200); });
+    }
+    }(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', '1327924312823980');
     fbq('track', 'PageView');
     </script>
@@ -144,13 +152,10 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="dns-prefetch" href="https://connect.facebook.net">
     <link rel="dns-prefetch" href="https://res.cloudinary.com">
-    <!-- Google Fonts Optimized -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=Manrope:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=Manrope:wght@500;600;700&display=swap"></noscript>
+    <!-- Direct Google Fonts Load with font-display: swap -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=Manrope:wght@500;600;700&display=swap">
     <!-- Font Awesome -->
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   </head>
   <body>
     <noscript><img height="1" width="1" style="display:none"

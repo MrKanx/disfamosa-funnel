@@ -30,15 +30,12 @@ body {
   background: #ffcc00; /* Gold S2M */
 }
 
-/* Logo styling with white border outline for dark backgrounds */
+/* Logo styling optimized for GPU rendering */
 .vv-topbar__logo-img,
 .funnel__logo-img,
 .booking__logo-img,
 .booked__logo-img,
 .nospace__logo-img,
 .booked-header__logo-img {
-  filter: drop-shadow(1px 0 0 #ffffff) drop-shadow(-1px 0 0 #ffffff) drop-shadow(0 1px 0 #ffffff)
-    drop-shadow(0 -1px 0 #ffffff) drop-shadow(1px 1px 0 #ffffff) drop-shadow(-1px -1px 0 #ffffff)
-    drop-shadow(1px -1px 0 #ffffff) drop-shadow(-1px 1px 0 #ffffff)
-    drop-shadow(0 0 3px rgba(255, 255, 255, 0.7));
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8));
 }

@@ -239,15 +239,18 @@ onMounted(() => {
   display: flex;
   justify-content: center;
   padding: 2rem 0 1rem;
+  min-height: 80px;
 }
 
 .funnel__logo-img {
   height: 48px;
   width: auto;
+  aspect-ratio: 200 / 48;
   object-fit: contain;
 
   &--large {
     height: 72px;
+    aspect-ratio: 300 / 72;
   }
 }
 
