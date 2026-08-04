@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { trackStage, generateEventId } from '@/utils/ghl'
+import { trackStage, generateEventId, sendLeadWebhook } from '@/utils/ghl'
 import { useContactStore } from '@/stores/contact'
 import { getStoredFbParams } from '@/utils/fbclid'
 
@@ -104,12 +104,24 @@ ${califica ? '✅ CALIFICA' : '❌ NO CALIFICA — Busca barato/gangas'}
   const notasConTiempo = `${notas}\n⏳ Tiempo total en página: ${Math.floor(pageDuration / 60)}m ${pageDuration % 60}s${metaLine}`
 
   const etiquetasStr = etiquetas.join(', ')
+  const cleanFn = (contact.nombre || '').trim()
+  const cleanLn = (contact.apellido || '').trim()
+  const cleanEm = (contact.email || '').trim().toLowerCase()
+  const cleanPh = (contact.telefono || '').trim()
+  const fullName = `${cleanFn} ${cleanLn}`.trim()
+
   const payload: Record<string, string> = {
-    nombre: contact.nombre,
-    apellido: contact.apellido,
-    email: contact.email,
-    telefono: contact.telefono,
-    phone: contact.telefono,
+    firstName: cleanFn,
+    first_name: cleanFn,
+    nombre: cleanFn,
+    lastName: cleanLn,
+    last_name: cleanLn,
+    apellido: cleanLn,
+    name: fullName,
+    full_name: fullName,
+    email: cleanEm,
+    telefono: cleanPh,
+    phone: cleanPh,
     paso: '2-cualificacion',
     perfil: form.value.perfil,
     etapa: form.value.etapa,
@@ -122,7 +134,6 @@ ${califica ? '✅ CALIFICA' : '❌ NO CALIFICA — Busca barato/gangas'}
     nota: notasConTiempo,
     pageDuration: String(pageDuration),
     event_id: scheduleEventId,
-    ...getStoredFbParams(),
   }
 
   trackStage('cualificacion_completada', payload)
@@ -130,22 +141,28 @@ ${califica ? '✅ CALIFICA' : '❌ NO CALIFICA — Busca barato/gangas'}
   const webhookUrl =
     import.meta.env.VITE_WEBHOOK_CALIFICACION ??
     'https://services.leadconnectorhq.com/hooks/4XqSfm1KK7VoNl7vvnml/webhook-trigger/0mcuSsqfhNdeEuc6tH89'
-  await fetch(webhookUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  }).catch(() => {})
-  ;(window as any).fbq?.(
-    'track',
-    'CompleteRegistration',
-    {
-      content_name: 'cualificacion-step2',
-      status: califica ? 'califica' : 'no-califica',
-      value: 1,
-      currency: 'USD',
-    },
-    { eventID: scheduleEventId },
-  )
+
+  await sendLeadWebhook(webhookUrl, payload)
+
+  if (typeof (window as any).fbq === 'function') {
+    ;(window as any).fbq('init', '1327924312823980', {
+      em: cleanEm,
+      ph: cleanPh.replace(/\D/g, ''),
+      fn: cleanFn.toLowerCase(),
+      ln: cleanLn.toLowerCase(),
+    })
+    ;(window as any).fbq(
+      'track',
+      'CompleteRegistration',
+      {
+        content_name: 'cualificacion-step2',
+        status: califica ? 'califica' : 'no-califica',
+        value: 1,
+        currency: 'USD',
+      },
+      { eventID: scheduleEventId },
+    )
+  }
 
   submitting.value = false
   emit('close')

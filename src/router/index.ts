@@ -1,12 +1,4 @@
 import { createRouter, createWebHistory, type RouteMeta } from 'vue-router'
-import FunnelView from '../views/FunnelView.vue'
-import VideoView from '../views/VideoView.vue'
-import PrivacyPolicyView from '../views/PrivacyPolicyView.vue'
-import LegalNoticeView from '../views/LegalNoticeView.vue'
-import BookingView from '../views/BookingView.vue'
-import BookedView from '../views/BookedView.vue'
-import NoSpaceView from '../views/NoSpaceView.vue'
-
 import { captureFbParams } from '@/utils/fbclid'
 import 'vue-router'
 
@@ -30,7 +22,7 @@ const router = createRouter({
       path: '/',
       alias: '/registro-vsl-tr',
       name: 'funnel',
-      component: FunnelView,
+      component: () => import('../views/FunnelView.vue'),
       meta: {
         title: 'DISFAMOSA | Arquitectura Modular de Alta Fidelidad',
         description:
@@ -45,7 +37,7 @@ const router = createRouter({
     {
       path: '/ver-video',
       name: 'video',
-      component: VideoView,
+      component: () => import('../views/VideoView.vue'),
       meta: {
         title: 'Mira el video | DISFAMOSA — Paso 1 de 2',
         description:
@@ -59,7 +51,7 @@ const router = createRouter({
     {
       path: '/agendar',
       name: 'booking',
-      component: BookingView,
+      component: () => import('../views/BookingView.vue'),
       meta: {
         title: 'Agenda tu Diagnóstico | DISFAMOSA — Paso 2 de 2',
         description:
@@ -73,7 +65,7 @@ const router = createRouter({
     {
       path: '/cita-confirmada',
       name: 'booked',
-      component: BookedView,
+      component: () => import('../views/BookedView.vue'),
       meta: {
         title: 'Diagnóstico Confirmado | DISFAMOSA',
         description: 'Tu diagnóstico de espacios con DISFAMOSA está confirmado. Revisa tu correo.',
@@ -86,7 +78,7 @@ const router = createRouter({
     {
       path: '/sin-espacio',
       name: 'no-space',
-      component: NoSpaceView,
+      component: () => import('../views/NoSpaceView.vue'),
       meta: {
         title: 'Sin Cupos Disponibles | DISFAMOSA',
         description: 'En este momento los cupos para diagnóstico de DISFAMOSA están completos.',
@@ -100,7 +92,7 @@ const router = createRouter({
     {
       path: '/politicas-privacidad',
       name: 'privacy-policy',
-      component: PrivacyPolicyView,
+      component: () => import('../views/PrivacyPolicyView.vue'),
       meta: {
         title: 'Política de Privacidad | DISFAMOSA',
         description:
@@ -114,7 +106,7 @@ const router = createRouter({
     {
       path: '/aviso-legal',
       name: 'legal-notice',
-      component: LegalNoticeView,
+      component: () => import('../views/LegalNoticeView.vue'),
       meta: {
         title: 'Aviso Legal | DISFAMOSA',
         description: 'Aviso legal de DISFAMOSA. Términos y condiciones de uso del sitio web.',
@@ -160,6 +152,10 @@ const setCanonical = (href: string) => {
 
 router.afterEach((to) => {
   captureFbParams()
+  if (typeof (window as any).fbq === 'function') {
+    ;(window as any).fbq('track', 'PageView')
+  }
+
   const meta = to.meta
   document.title = meta.title ?? 'DISFAMOSA'
   setMeta('description', meta.description ?? '')

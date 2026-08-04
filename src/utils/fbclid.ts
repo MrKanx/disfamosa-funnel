@@ -38,33 +38,72 @@ function buildFbc(fbclid: string): string {
   return `fb.1.${Date.now()}.${fbclid}`
 }
 
+function parseUrlParams(): Map<string, string> {
+  const map = new Map<string, string>()
+  if (typeof window === 'undefined') return map
+
+  const searchParams = new URLSearchParams(window.location.search)
+  searchParams.forEach((val, key) => map.set(key, val))
+
+  // Analizar hash por si la URL viene formateada como /#/?fbclid=...
+  if (window.location.hash.includes('?')) {
+    const hashQuery = window.location.hash.split('?')[1]
+    const hashParams = new URLSearchParams(hashQuery)
+    hashParams.forEach((val, key) => {
+      if (!map.has(key)) map.set(key, val)
+    })
+  }
+
+  return map
+}
+
 /**
  * Captura fbclid + UTMs de la URL y los persiste en localStorage y sessionStorage.
  */
 export function captureFbParams(): void {
   if (typeof window === 'undefined') return
 
-  const params = new URLSearchParams(window.location.search)
-  const fbclid = params.get('fbclid') ?? ''
+  const urlParams = parseUrlParams()
+  const fbclidInUrl = urlParams.get('fbclid') ?? urlParams.get('fb_clid') ?? ''
 
   const existing = getStoredFbParams()
 
   // Si no hay fbclid en la URL actual, conservar los datos previos existentes
-  const activeFbclid = fbclid || existing.fbclid
+  const activeFbclid = fbclidInUrl || existing.fbclid
+
+  const referrer = typeof document !== 'undefined' ? document.referrer.toLowerCase() : ''
+  const isFromMeta =
+    referrer.includes('facebook.com') ||
+    referrer.includes('instagram.com') ||
+    referrer.includes('fb.com')
+
+  const fbcFromCookie = getCookie('_fbc')
+  const fbpFromCookie = getCookie('_fbp')
+
+  const fbcValue = fbclidInUrl
+    ? buildFbc(fbclidInUrl)
+    : existing.fbc || fbcFromCookie || (activeFbclid ? buildFbc(activeFbclid) : '')
+
+  const fbpValue = fbpFromCookie || existing.fbp || ''
 
   const data: FbParams = {
     fbclid: activeFbclid,
     fb_clid: activeFbclid,
     facebook_click_id: activeFbclid,
-    fbc: fbclid ? buildFbc(fbclid) : existing.fbc || getCookie('_fbc'),
-    fbp: getCookie('_fbp') || existing.fbp,
+    fbc: fbcValue,
+    fbp: fbpValue,
     utm_source:
-      params.get('utm_source') || existing.utm_source || (activeFbclid ? 'facebook_ads' : ''),
-    utm_medium: params.get('utm_medium') || existing.utm_medium || (activeFbclid ? 'cpc' : ''),
-    utm_campaign: params.get('utm_campaign') || existing.utm_campaign || '',
-    utm_content: params.get('utm_content') || existing.utm_content || '',
-    utm_term: params.get('utm_term') || existing.utm_term || '',
-    utm_id: params.get('utm_id') || existing.utm_id || '',
+      urlParams.get('utm_source') ||
+      existing.utm_source ||
+      (activeFbclid ? 'facebook_ads' : isFromMeta ? 'facebook_organic' : ''),
+    utm_medium:
+      urlParams.get('utm_medium') ||
+      existing.utm_medium ||
+      (activeFbclid ? 'cpc' : isFromMeta ? 'social' : ''),
+    utm_campaign: urlParams.get('utm_campaign') || existing.utm_campaign || '',
+    utm_content: urlParams.get('utm_content') || existing.utm_content || '',
+    utm_term: urlParams.get('utm_term') || existing.utm_term || '',
+    utm_id: urlParams.get('utm_id') || existing.utm_id || '',
   }
 
   try {
@@ -83,7 +122,7 @@ export function getStoredFbParams(): FbParams {
     const raw = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY)
     if (raw) {
       const parsed = JSON.parse(raw)
-      const fbclid = parsed.fbclid || parsed.fb_clid || ''
+      const fbclid = parsed.fbclid || parsed.fb_clid || parsed.facebook_click_id || ''
       return {
         fbclid,
         fb_clid: fbclid,
@@ -117,4 +156,9 @@ export function getStoredFbParams(): FbParams {
     utm_term: '',
     utm_id: '',
   }
+}
+
+// Ejecutar automáticamente la captura en cuanto se cargue el módulo en el cliente
+if (typeof window !== 'undefined') {
+  captureFbParams()
 }

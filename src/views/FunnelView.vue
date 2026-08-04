@@ -63,6 +63,8 @@ onMounted(() => {
                 src="https://fast.wistia.com/embed/medias/w9zd3erj5r/swatch"
                 class="funnel__vsl-thumb"
                 alt="Video de entrenamiento"
+                loading="lazy"
+                decoding="async"
               />
             </div>
 

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { getStoredFbParams } from '@/utils/fbclid'
+import { sendLeadWebhook } from '@/utils/ghl'
 
 // ── Webhooks ─────────────────────────────────────────────────────────────────
 const WH_CONTACT =
@@ -135,29 +136,45 @@ async function submitS1() {
   try {
     const phone = `${s1.value.dial}${s1.value.phone.replace(/\D/g, '')}`
     const regEventId = `reg_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`
-    await fetch(WH_CONTACT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        firstName: s1.value.firstName.trim(),
-        lastName: s1.value.lastName.trim(),
-        email: s1.value.email.trim(),
-        phone,
-        companyName: s1.value.company.trim(),
-        source: 'bakano-web',
-        tags: ['web-lead'],
-        event_id: regEventId,
-        ...getStoredFbParams(),
-      }),
+    const cleanFn = s1.value.firstName.trim()
+    const cleanLn = s1.value.lastName.trim()
+    const cleanEm = s1.value.email.trim().toLowerCase()
+    const cleanCo = s1.value.company.trim()
+
+    await sendLeadWebhook(WH_CONTACT, {
+      firstName: cleanFn,
+      first_name: cleanFn,
+      nombre: cleanFn,
+      lastName: cleanLn,
+      last_name: cleanLn,
+      apellido: cleanLn,
+      name: `${cleanFn} ${cleanLn}`,
+      full_name: `${cleanFn} ${cleanLn}`,
+      email: cleanEm,
+      phone,
+      telefono: phone,
+      companyName: cleanCo,
+      company: cleanCo,
+      empresa: cleanCo,
+      source: 'DISFAMOSA-web',
+      tags: ['web-lead'],
+      event_id: regEventId,
     })
-    // Meta Pixel — CompleteRegistration: señal de volumen para el algoritmo
-    // Se dispara para TODO contacto que completa Step 1, sin importar calificación
-    ;(window as any).fbq?.(
-      'track',
-      'CompleteRegistration',
-      { content_name: 'contacto-web-bakano', value: 1, currency: 'USD' },
-      { eventID: regEventId },
-    )
+
+    if (typeof (window as any).fbq === 'function') {
+      ;(window as any).fbq('init', '1327924312823980', {
+        em: cleanEm,
+        ph: phone.replace(/\D/g, ''),
+        fn: cleanFn.toLowerCase(),
+        ln: cleanLn.toLowerCase(),
+      })
+      ;(window as any).fbq(
+        'track',
+        'CompleteRegistration',
+        { content_name: 'contacto-web', value: 1, currency: 'USD' },
+        { eventID: regEventId },
+      )
+    }
     dir.value = 'fwd'
     step.value = 2
   } catch {
@@ -175,30 +192,37 @@ async function submitS2() {
     const tags = calcTags()
     const phone = `${s1.value.dial}${s1.value.phone.replace(/\D/g, '')}`
     const notes = buildNotes()
+    const cleanFn = s1.value.firstName.trim()
+    const cleanLn = s1.value.lastName.trim()
+    const cleanEm = s1.value.email.trim().toLowerCase()
+    const cleanCo = s1.value.company.trim()
+
     if (WH_QUALIFY) {
-      await fetch(WH_QUALIFY, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          // Datos de contacto (Step 1)
-          firstName: s1.value.firstName.trim(),
-          lastName: s1.value.lastName.trim(),
-          email: s1.value.email.trim(),
-          phone,
-          companyName: s1.value.company.trim(),
-          source: 'ale-barreto-web',
-          // Datos de cualificación (Step 2)
-          '1. ¿Qué tipo de proyecto buscas?': s2.value.projectType,
-          '2. ¿Dispones de más de $1200 para este proyecto?':
-            s2.value.budget === 'yes' ? 'Sí' : 'No',
-          '3. ¿Cuál es tu objetivo principal?': s2.value.objective,
-          urgency: s2.value.urgency,
-          message: s2.value.message.trim(),
-          tags,
-          // Resumen legible para notas
-          notas: notes,
-          nota: notes,
-        }),
+      await sendLeadWebhook(WH_QUALIFY, {
+        firstName: cleanFn,
+        first_name: cleanFn,
+        nombre: cleanFn,
+        lastName: cleanLn,
+        last_name: cleanLn,
+        apellido: cleanLn,
+        name: `${cleanFn} ${cleanLn}`,
+        full_name: `${cleanFn} ${cleanLn}`,
+        email: cleanEm,
+        phone,
+        telefono: phone,
+        companyName: cleanCo,
+        company: cleanCo,
+        empresa: cleanCo,
+        source: 'DISFAMOSA-web',
+        '1. ¿Qué tipo de proyecto buscas?': s2.value.projectType,
+        '2. ¿Dispones de más de $1200 para este proyecto?':
+          s2.value.budget === 'yes' ? 'Sí' : 'No',
+        '3. ¿Cuál es tu objetivo principal?': s2.value.objective,
+        urgency: s2.value.urgency,
+        message: s2.value.message.trim(),
+        tags,
+        notas: notes,
+        nota: notes,
       })
     }
     step.value = 'ok'

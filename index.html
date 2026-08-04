@@ -9,9 +9,25 @@
     <meta name="description" content="DISFAMOSA — Especialistas en arquitectura modular. Transformamos tus espacios con la calidez y elegancia de la madera de alta gama sin improvisaciones. Diagnóstico gratuito.">
     <meta name="keywords" content="DISFAMOSA, arquitectura modular, madera de alta gama, adecuación interior, Ecuador, diseño a medida">
     <meta name="author" content="DISFAMOSA">
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1327924312823980');
+    fbq('track', 'PageView');
+    </script>
+    <!-- End Meta Pixel Code -->
+
     <!-- Wistia Scripts -->
-    <script src="https://fast.wistia.com/player.js" async></script>
-    <script src="https://fast.wistia.com/embed/w9zd3erj5r.js" async type="module"></script>
+    <script src="https://fast.wistia.com/player.js" defer></script>
+    <script src="https://fast.wistia.com/embed/w9zd3erj5r.js" defer type="module"></script>
     <style>wistia-player[media-id='w9zd3erj5r']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/w9zd3erj5r/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style>
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <meta name="theme-color" content="#0A1628">
@@ -21,16 +37,6 @@
     <meta name="geo.region" content="EC-G">
     <meta name="geo.placename" content="Guayaquil, Ecuador">
     <meta name="language" content="es">
-    <!-- META PIXEL -->
-    <script>
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1327924312823980');
-    fbq('track', 'PageView');
-    </script>
 
     <!-- Canonical -->
     <link rel="canonical" href="https://disfamosa.com/">
@@ -135,15 +141,19 @@
     <!-- PERFORMANCE & RESOURCES -->
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <link rel="apple-touch-icon" href="/logo-512.png">
+    <link rel="preconnect" href="https://connect.facebook.net" crossorigin>
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
     <link rel="preconnect" href="https://fast.wistia.net" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://connect.facebook.net">
     <link rel="dns-prefetch" href="https://res.cloudinary.com">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
   </head>
   <body>
     <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1327924312823980&ev=PageView&noscript=1"/></noscript>
+    src="https://www.facebook.com/tr?id=1327924312823980&ev=PageView&noscript=1"
+    /></noscript>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

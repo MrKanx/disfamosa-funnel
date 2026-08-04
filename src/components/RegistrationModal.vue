@@ -8,6 +8,7 @@ import {
 } from 'libphonenumber-js'
 import { useRouter } from 'vue-router'
 import { getStoredFbParams } from '@/utils/fbclid'
+import { sendLeadWebhook } from '@/utils/ghl'
 const router = useRouter()
 
 const props = defineProps<{ open: boolean }>()
@@ -276,16 +277,31 @@ const handleSubmit = async () => {
 
   const leadEventId = `lead_${Date.now()}_${Math.random().toString(36).slice(2)}`
   const pageDur = getPageDuration()
+  const cleanEmail = form.value.email.trim().toLowerCase()
+  const cleanNombre = form.value.nombre.trim()
+  const cleanApellido = form.value.apellido.trim()
+  const cleanEmpresa = form.value.empresa.trim()
+  const fullName = `${cleanNombre} ${cleanApellido}`
+  const cleanPhone = parsedPhoneE164.value
 
   const tags = calcTags(form.value.urgencia)
   const payload = {
-    nombre: form.value.nombre.trim(),
-    apellido: form.value.apellido.trim(),
-    email: form.value.email.trim().toLowerCase(),
-    telefono: parsedPhoneE164.value,
-    phone: parsedPhoneE164.value,
+    firstName: cleanNombre,
+    first_name: cleanNombre,
+    nombre: cleanNombre,
+    lastName: cleanApellido,
+    last_name: cleanApellido,
+    apellido: cleanApellido,
+    name: fullName,
+    full_name: fullName,
+    email: cleanEmail,
+    telefono: cleanPhone,
+    phone: cleanPhone,
     telefonoDisplay: selectedCountry.value.dial + ' ' + formattedPhone.value,
-    empresa: form.value.empresa.trim(),
+    companyName: cleanEmpresa,
+    company: cleanEmpresa,
+    empresa: cleanEmpresa,
+    country: selectedCountry.value.name,
     pais: selectedCountry.value.name,
     urgencia: form.value.urgencia,
     urgenciaLabel: form.value.urgencia ? URGENCY_LABEL[form.value.urgencia] : '',
@@ -298,7 +314,6 @@ const handleSubmit = async () => {
     source: 'DISFAMOSA-web',
     timestamp: new Date().toISOString(),
     event_id: leadEventId,
-    ...getStoredFbParams(),
   }
 
   console.info('[DISFAMOSA Registro]', payload)
@@ -306,34 +321,41 @@ const handleSubmit = async () => {
   const webhookUrl =
     import.meta.env.VITE_WEBHOOK_REGISTRO ??
     'https://services.leadconnectorhq.com/hooks/4XqSfm1KK7VoNl7vvnml/webhook-trigger/aYewbjwRqsC0Bnzm4s3Z'
-  await fetch(webhookUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  }).catch(() => {})
-  ;(window as any).fbq?.(
-    'track',
-    'Lead',
-    { content_name: 'registro-inicial' },
-    { eventID: leadEventId },
-  )
+
+  await sendLeadWebhook(webhookUrl, payload)
+
+  if (typeof (window as any).fbq === 'function') {
+    ;(window as any).fbq('init', '1327924312823980', {
+      em: cleanEmail,
+      ph: cleanPhone.replace(/\D/g, ''),
+      fn: cleanNombre.toLowerCase(),
+      ln: cleanApellido.toLowerCase(),
+    })
+    ;(window as any).fbq(
+      'track',
+      'Lead',
+      { content_name: 'registro-inicial', currency: 'USD', value: 1 },
+      { eventID: leadEventId },
+    )
+    ;(window as any).fbq(
+      'track',
+      'CompleteRegistration',
+      { content_name: 'registro-inicial', currency: 'USD', value: 1 },
+      { eventID: leadEventId },
+    )
+  }
 
   localStorage.setItem(
     'os_contact',
     JSON.stringify({
-      nombre: form.value.nombre.trim(),
-      apellido: form.value.apellido.trim(),
-      negocio: form.value.empresa.trim(),
-      email: form.value.email.trim().toLowerCase(),
-      telefono: parsedPhoneE164.value,
+      nombre: cleanNombre,
+      apellido: cleanApellido,
+      negocio: cleanEmpresa,
+      email: cleanEmail,
+      telefono: cleanPhone,
       timestamp: Date.now(),
     }),
   )
-  ;(window as any).fbq?.('track', 'CompleteRegistration', {
-    content_name: 'registro-inicial',
-    value: 1,
-    currency: 'USD',
-  })
 
   submitting.value = false
   emit('close')
