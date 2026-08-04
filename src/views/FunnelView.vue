@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, defineAsyncComponent } from 'vue'
 import { useRouter } from 'vue-router'
-import RegistrationModal from '@/components/RegistrationModal.vue'
+
+const RegistrationModal = defineAsyncComponent(
+  () => import('@/components/RegistrationModal.vue'),
+)
 
 const router = useRouter()
 const isModalOpen = ref(false)
@@ -29,7 +32,7 @@ onMounted(() => {
       <header class="funnel__header">
         <div class="funnel__logo-wrap">
           <img
-            src="https://res.cloudinary.com/ztkfkpit/image/upload/f_auto,q_auto,w_300/v1785343817/logo_lzyrki.png"
+            src="https://res.cloudinary.com/ztkfkpit/image/upload/v1785343817/logo_lzyrki.png"
             alt="DISFAMOSA"
             class="funnel__logo-img"
             width="200"
@@ -168,7 +171,7 @@ onMounted(() => {
       <section class="funnel__final-cta">
         <div class="funnel__logo-wrap funnel__logo-wrap--large">
           <img
-            src="https://res.cloudinary.com/ztkfkpit/image/upload/f_auto,q_auto,w_300/v1785343817/logo_lzyrki.png"
+            src="https://res.cloudinary.com/ztkfkpit/image/upload/v1785343817/logo_lzyrki.png"
             alt="DISFAMOSA"
             class="funnel__logo-img funnel__logo-img--large"
             width="300"

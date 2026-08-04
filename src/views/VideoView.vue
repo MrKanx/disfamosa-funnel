@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-import CalendarModal from '@/components/CalendarModal.vue'
+import { ref, onMounted, onUnmounted, defineAsyncComponent } from 'vue'
 import { trackStage, generateEventId } from '@/utils/ghl'
 import { useContactStore } from '@/stores/contact'
+
+const CalendarModal = defineAsyncComponent(
+  () => import('@/components/CalendarModal.vue'),
+)
 
 const contactStore = useContactStore()
 const calendarOpen = ref(false)
@@ -129,7 +132,7 @@ onUnmounted(() => {
   <div class="vv-page">
     <header class="vv-topbar">
       <img
-        src="https://res.cloudinary.com/ztkfkpit/image/upload/f_auto,q_auto,w_300/v1785343817/logo_lzyrki.png"
+        src="https://res.cloudinary.com/ztkfkpit/image/upload/v1785343817/logo_lzyrki.png"
         alt="DISFAMOSA"
         class="vv-topbar__logo-img"
         width="200"

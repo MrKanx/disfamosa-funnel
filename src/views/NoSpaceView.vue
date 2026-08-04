@@ -31,7 +31,7 @@ onMounted(() => {
   <div class="nospace">
     <header class="nospace__topbar">
       <img
-        src="https://res.cloudinary.com/ztkfkpit/image/upload/f_auto,q_auto,w_300/v1785343817/logo_lzyrki.png"
+        src="https://res.cloudinary.com/ztkfkpit/image/upload/v1785343817/logo_lzyrki.png"
         class="nospace__logo-img"
         alt="DISFAMOSA Logo"
         width="200"
